@@ -9,7 +9,7 @@ Console.WriteLine("* Задание #7. Вариант #19. Удаление п�
 Console.WriteLine("* Студент: Собянин Михаил Игоревич | СМАРТб-26-1");
 Console.WriteLine(border);
 Console.WriteLine("* УСЛОВИЕ:");
-Console.WriteLine("* Удалить из текста все пары строчных букв «сс» и сохранить результат в новом файле.");
+Console.WriteLine("* Удалить из текста все пары букв «с» без учёта регистра и сохранить результат в новом файле.");
 Console.WriteLine(border);
 Console.WriteLine("* ИСХОДНЫЕ ДАННЫЕ:");
 

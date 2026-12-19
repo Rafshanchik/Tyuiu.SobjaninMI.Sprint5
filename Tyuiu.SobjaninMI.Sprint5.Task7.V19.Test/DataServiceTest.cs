@@ -7,10 +7,10 @@ namespace Tyuiu.SobjaninMI.Sprint5.Task7.V19.Test
     public sealed class DataServiceTest
     {
         [TestMethod]
-        public void RemovesPairsOfLowercaseCyrillicLetters()
+        public void RemovesPairsOfCyrillicLettersRegardlessOfCase()
         {
             string path = Path.GetTempFileName();
-            const string source = "касса\nссс cc СС";
+            const string source = "Ссловарные сслова удвоенной ссогласной нн\nкасса\nссс cc [СС][сС][Сс]";
 
             try
             {
@@ -19,7 +19,7 @@ namespace Tyuiu.SobjaninMI.Sprint5.Task7.V19.Test
                 string resultPath = ds.LoadDataAndSave(path);
 
                 Assert.AreEqual(Path.Combine(Path.GetTempPath(), "OutPutDataFileTask7V19.txt"), resultPath);
-                Assert.AreEqual("каа\nс cc СС", File.ReadAllText(resultPath));
+                Assert.AreEqual("ловарные лова удвоенной огласной нн\nкаа\nс cc [][][]", File.ReadAllText(resultPath));
                 Assert.AreEqual(source, File.ReadAllText(path));
             }
             finally

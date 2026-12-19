@@ -7,7 +7,7 @@ namespace Tyuiu.SobjaninMI.Sprint5.Task7.V19.Lib
         public string LoadDataAndSave(string path)
         {
             string text = File.ReadAllText(path);
-            string result = text.Replace("сс", string.Empty);
+            string result = text.Replace("сс", string.Empty, StringComparison.OrdinalIgnoreCase);
             string outputPath = Path.Combine(Path.GetTempPath(), "OutPutDataFileTask7V19.txt");
 
             File.WriteAllText(outputPath, result);
